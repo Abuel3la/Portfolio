@@ -1,0 +1,614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Youssef Aboelela — Backend &amp; Full-Stack Engineer</title>
+<meta name="description" content="Youssef Aboelela — backend and full-stack engineer from Jeddah, Saudi Arabia. Distributed systems, APIs, and applied ML.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0e1420;
+    --surface: #161f30;
+    --surface-2: #1b2538;
+    --line: #2a3650;
+    --text: #e7ecf5;
+    --muted: #8b96ad;
+    --amber: #f0b429;
+    --teal: #5fd0c2;
+    --radius: 10px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'IBM Plex Sans', sans-serif;
+    line-height: 1.65;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 48px 48px;
+    background-attachment: fixed;
+    background-position: center;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background: radial-gradient(ellipse at center, transparent 0%, var(--bg) 78%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .mono { font-family: 'IBM Plex Mono', monospace; }
+  a { color: inherit; }
+  .wrap {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- NAV ---- */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    backdrop-filter: blur(10px);
+    background: rgba(14, 20, 32, 0.85);
+    border-bottom: 1px solid var(--line);
+  }
+  nav .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.1rem 1.5rem;
+  }
+  .brand {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: -0.01em;
+  }
+  .brand span { color: var(--amber); }
+  nav .links {
+    display: flex;
+    gap: 1.8rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  nav .links a { text-decoration: none; transition: color 0.15s; }
+  nav .links a:hover { color: var(--text); }
+  @media (max-width: 640px) {
+    nav .links { display: none; }
+  }
+
+  /* ---- HERO ---- */
+  header.hero {
+    padding: 5rem 0 4rem;
+    position: relative;
+  }
+  .status-line {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--teal);
+    background: rgba(95, 208, 194, 0.08);
+    border: 1px solid rgba(95, 208, 194, 0.3);
+    padding: 0.4rem 0.8rem;
+    border-radius: 999px;
+    margin-bottom: 1.8rem;
+  }
+  .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 8px var(--teal);
+    animation: pulse 2s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  h1 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: clamp(2.1rem, 5.5vw, 3.4rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    max-width: 780px;
+  }
+  h1 .accent { color: var(--amber); }
+  .hero p.lede {
+    margin-top: 1.4rem;
+    max-width: 560px;
+    color: var(--muted);
+    font-size: 1.08rem;
+  }
+  .hero-ctas {
+    margin-top: 2.2rem;
+    display: flex;
+    gap: 0.9rem;
+    flex-wrap: wrap;
+  }
+  .btn {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.88rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 0.75rem 1.4rem;
+    border-radius: 8px;
+    transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+    display: inline-block;
+  }
+  .btn-primary {
+    background: var(--amber);
+    color: #16110a;
+  }
+  .btn-primary:hover { transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid var(--line);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--teal); transform: translateY(-2px); }
+
+  /* ---- NODE GRAPH ---- */
+  .graph-wrap {
+    margin-top: 3.5rem;
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: var(--surface);
+    padding: 1.2rem 1rem 0.8rem;
+    overflow: hidden;
+  }
+  .graph-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    padding: 0 0.4rem 0.6rem;
+  }
+  svg#graph { width: 100%; height: auto; display: block; }
+  .node-circle { fill: var(--surface-2); stroke: var(--line); stroke-width: 1.5; }
+  .node-circle.lit { stroke: var(--amber); }
+  .node-label { font-family: 'IBM Plex Mono', monospace; font-size: 11px; fill: var(--text); }
+  .node-sub { font-family: 'IBM Plex Mono', monospace; font-size: 9px; fill: var(--muted); }
+  .edge {
+    stroke: var(--line);
+    stroke-width: 1.4;
+    fill: none;
+  }
+  .edge.flow {
+    stroke: var(--teal);
+    stroke-dasharray: 4 6;
+    animation: dash 3s linear infinite;
+    opacity: 0.7;
+  }
+  @keyframes dash { to { stroke-dashoffset: -40; } }
+  @media (prefers-reduced-motion: reduce) {
+    .edge.flow, .dot { animation: none; }
+  }
+
+  /* ---- SECTIONS ---- */
+  section { padding: 4rem 0; border-top: 1px solid var(--line); }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 0.9rem;
+    margin-bottom: 2.2rem;
+  }
+  .section-head .tag {
+    font-family: 'IBM Plex Mono', monospace;
+    color: var(--amber);
+    font-size: 0.82rem;
+  }
+  .section-head h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(16px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+
+  /* about */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 2.5rem;
+  }
+  @media (max-width: 720px) { .about-grid { grid-template-columns: 1fr; } }
+  .about-grid p { color: var(--muted); margin-bottom: 1rem; }
+  .about-grid p strong { color: var(--text); font-weight: 500; }
+  .fact-list { list-style: none; }
+  .fact-list li {
+    display: flex;
+    justify-content: space-between;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 0.92rem;
+  }
+  .fact-list li span:first-child { color: var(--muted); font-family: 'IBM Plex Mono', monospace; font-size: 0.8rem; }
+
+  /* skills as modules */
+  .modules {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.1rem;
+  }
+  .module {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.4rem;
+    position: relative;
+  }
+  .module::before {
+    content: "";
+    position: absolute;
+    top: 0.9rem; right: 0.9rem;
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--teal);
+    box-shadow: 0 0 6px var(--teal);
+  }
+  .module h3 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.95rem;
+    margin-bottom: 0.7rem;
+    color: var(--amber);
+  }
+  .module ul { list-style: none; color: var(--muted); font-size: 0.88rem; }
+  .module li { padding: 0.15rem 0; }
+
+  /* projects */
+  .projects { display: flex; flex-direction: column; gap: 1.1rem; }
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 1.6rem;
+    position: relative;
+  }
+  .project::before, .project::after {
+    content: "";
+    position: absolute;
+    width: 14px; height: 14px;
+    border-color: var(--amber);
+    border-style: solid;
+    opacity: 0.6;
+  }
+  .project::before { top: -1px; left: -1px; border-width: 2px 0 0 2px; }
+  .project::after { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; }
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .project h3 { font-size: 1.08rem; font-weight: 600; }
+  .project .kind {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--teal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  .project p.desc { color: var(--muted); margin: 0.7rem 0 1rem; font-size: 0.94rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .tag-pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    background: var(--surface-2);
+    border: 1px solid var(--line);
+    color: var(--muted);
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+  }
+
+  /* timeline */
+  .timeline { position: relative; padding-left: 1.6rem; }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 4px; top: 6px; bottom: 6px;
+    width: 1.5px;
+    background: var(--line);
+  }
+  .t-item { position: relative; padding-bottom: 1.8rem; }
+  .t-item:last-child { padding-bottom: 0; }
+  .t-item::before {
+    content: "";
+    position: absolute;
+    left: -1.6rem; top: 4px;
+    width: 9px; height: 9px;
+    border-radius: 50%;
+    background: var(--amber);
+    box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--line);
+  }
+  .t-item .t-when {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--teal);
+  }
+  .t-item h4 { font-size: 1rem; margin: 0.3rem 0 0.3rem; }
+  .t-item p { color: var(--muted); font-size: 0.9rem; }
+
+  /* contact */
+  .contact-box {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 2.2rem;
+    text-align: center;
+  }
+  .contact-box h2 {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+  }
+  .contact-box p { color: var(--muted); margin-bottom: 1.6rem; }
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2.2rem 1.5rem;
+    color: var(--muted);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    border-top: 1px solid var(--line);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">youssef<span>.dev</span></div>
+    <div class="links">
+      <a href="#about">about</a>
+      <a href="#skills">skills</a>
+      <a href="#projects">projects</a>
+      <a href="#path">path</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="status-line"><span class="dot"></span> open to backend / full-stack roles — Jeddah, KSA</div>
+    <h1>I build the backend systems <span class="accent">most people never see.</span></h1>
+    <p class="lede">Youssef Aboelela — CS &amp; Media Engineering graduate from GUC, now based in Jeddah. I work across APIs, distributed data, and the occasional NLP model, and I like systems that stay standing under real load.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#projects">See the work</a>
+      <a class="btn btn-ghost" href="#contact">Get in touch</a>
+    </div>
+
+    <div class="graph-wrap">
+      <div class="graph-label">// core stack — live map</div>
+      <svg id="graph" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg">
+        <!-- edges -->
+        <path class="edge flow" d="M150,130 C220,130 220,60 300,60" />
+        <path class="edge flow" d="M150,130 C220,130 220,130 300,130" />
+        <path class="edge flow" d="M150,130 C220,130 220,200 300,200" />
+        <path class="edge" d="M300,60 C400,60 400,130 480,130" />
+        <path class="edge" d="M300,130 C400,130 400,130 480,130" />
+        <path class="edge" d="M300,200 C400,200 400,130 480,130" />
+        <path class="edge flow" d="M480,130 C560,130 560,50 640,50" />
+        <path class="edge flow" d="M480,130 C560,130 560,130 640,130" />
+        <path class="edge flow" d="M480,130 C560,130 560,210 640,210" />
+        <path class="edge" d="M640,50 C700,50 700,90 760,90" />
+        <path class="edge" d="M640,130 C700,130 700,90 760,90" />
+        <path class="edge" d="M640,210 C700,210 700,90 760,90" />
+
+        <!-- source node -->
+        <circle class="node-circle lit" cx="150" cy="130" r="26" />
+        <text class="node-label" x="150" y="134" text-anchor="middle">API</text>
+
+        <!-- layer 2 -->
+        <circle class="node-circle" cx="300" cy="60" r="20" />
+        <text class="node-label" x="300" y="64" text-anchor="middle">.NET</text>
+        <circle class="node-circle" cx="300" cy="130" r="20" />
+        <text class="node-label" x="300" y="134" text-anchor="middle">Spring</text>
+        <circle class="node-circle" cx="300" cy="200" r="20" />
+        <text class="node-label" x="300" y="204" text-anchor="middle">Auth</text>
+
+        <!-- hub -->
+        <circle class="node-circle lit" cx="480" cy="130" r="26" />
+        <text class="node-label" x="480" y="134" text-anchor="middle">k8s</text>
+
+        <!-- data layer -->
+        <circle class="node-circle" cx="640" cy="50" r="20" />
+        <text class="node-label" x="640" y="54" text-anchor="middle">Mongo</text>
+        <circle class="node-circle" cx="640" cy="130" r="20" />
+        <text class="node-label" x="640" y="134" text-anchor="middle">Redis</text>
+        <circle class="node-circle" cx="640" cy="210" r="20" />
+        <text class="node-label" x="640" y="214" text-anchor="middle">Neo4j</text>
+
+        <!-- output -->
+        <circle class="node-circle lit" cx="760" cy="90" r="22" />
+        <text class="node-label" x="760" y="86" text-anchor="middle">client</text>
+        <text class="node-sub" x="760" y="100" text-anchor="middle">200 OK</text>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="section-head"><span class="tag mono">01</span><h2>about</h2></div>
+    <div class="about-grid reveal">
+      <div>
+        <p>I graduated from the <strong>German University in Cairo</strong> with a degree spanning full-stack development, backend systems, machine learning, embedded systems, and operating systems — the kind of breadth that makes you slower to specialize but faster to learn whatever a project actually needs.</p>
+        <p>My thesis combined <strong>Unity</strong> with therapeutic game design, which is a strange enough sentence that people usually ask about it — happy to explain over a call.</p>
+        <p>Outside of code, I've spent time in <strong>AIESEC</strong> leadership, running logistics for a national conference and sitting on the Recruitment &amp; Selection Highboard — mostly because I like the version of "engineering" that involves people and deadlines instead of just servers.</p>
+      </div>
+      <ul class="fact-list">
+        <li><span>Based in</span><span>Jeddah, KSA</span></li>
+        <li><span>Focus</span><span>Backend &amp; full-stack</span></li>
+        <li><span>Degree</span><span>CS &amp; Media Eng., GUC</span></li>
+        <li><span>Languages</span><span>Arabic / English</span></li>
+        <li><span>Status</span><span>Open to roles</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="section-head"><span class="tag mono">02</span><h2>what I work with</h2></div>
+    <div class="modules reveal">
+      <div class="module">
+        <h3>Backend &amp; APIs</h3>
+        <ul>
+          <li>.NET Core + SQL Server</li>
+          <li>Spring Boot microservices</li>
+          <li>JWT / bcrypt / RBAC auth</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Distributed Systems</h3>
+        <ul>
+          <li>Kubernetes, Redis, MongoDB</li>
+          <li>Cassandra, Neo4j</li>
+          <li>Elasticsearch, PostgreSQL</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Applied ML / NLP</h3>
+        <ul>
+          <li>BiLSTM &amp; Transformer models</li>
+          <li>Arabic NLP pipelines</li>
+          <li>Extractive QA systems</li>
+        </ul>
+      </div>
+      <div class="module">
+        <h3>Foundations</h3>
+        <ul>
+          <li>Embedded systems &amp; OS</li>
+          <li>Unity / game engines</li>
+          <li>Full-stack web dev</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="section-head"><span class="tag mono">03</span><h2>selected work</h2></div>
+    <div class="projects reveal">
+      <div class="project">
+        <div class="project-top">
+          <h3>ACL_Scalable</h3>
+          <span class="kind mono">microservices backend</span>
+        </div>
+        <p class="desc">A Spring Boot microservices architecture built to actually hold up under load, not just demo well — with Kubernetes handling orchestration, Redis for caching, and MongoDB as the primary store.</p>
+        <div class="tags">
+          <span class="tag-pill">Spring Boot</span>
+          <span class="tag-pill">MongoDB</span>
+          <span class="tag-pill">Redis</span>
+          <span class="tag-pill">Kubernetes</span>
+        </div>
+      </div>
+      <div class="project">
+        <div class="project-top">
+          <h3>Arabic Extractive QA System</h3>
+          <span class="kind mono">applied NLP</span>
+        </div>
+        <p class="desc">A question-answering system for Arabic text, comparing a BiLSTM baseline against a Transformer-based approach — built and evaluated end-to-end in Colab.</p>
+        <div class="tags">
+          <span class="tag-pill">BiLSTM</span>
+          <span class="tag-pill">Transformers</span>
+          <span class="tag-pill">Arabic NLP</span>
+        </div>
+      </div>
+      <div class="project">
+        <div class="project-top">
+          <h3>Therapeutic Game Design (Thesis)</h3>
+          <span class="kind mono">unity / graduation thesis</span>
+        </div>
+        <p class="desc">A graduation thesis exploring how game engine design principles can be applied deliberately to therapeutic contexts — where the goal isn't engagement for its own sake, but a measurable effect on the player.</p>
+        <div class="tags">
+          <span class="tag-pill">Unity</span>
+          <span class="tag-pill">Game Design</span>
+          <span class="tag-pill">Research</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="path">
+  <div class="wrap">
+    <div class="section-head"><span class="tag mono">04</span><h2>how I got here</h2></div>
+    <div class="timeline reveal">
+      <div class="t-item">
+        <div class="t-when">GUC</div>
+        <h4>CS &amp; Media Engineering</h4>
+        <p>Coursework spanning full-stack development, distributed databases, NLP, reinforcement learning, and systems security.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-when">AIESEC</div>
+        <h4>VP of Logistics, National Conference</h4>
+        <p>Ran the logistics operation for a national-level conference; later joined the Recruitment &amp; Selection Highboard.</p>
+      </div>
+      <div class="t-item">
+        <div class="t-when">Now</div>
+        <h4>Building &amp; job hunting from Jeddah</h4>
+        <p>Shipping backend projects, sharpening my portfolio, and talking to teams across the Gulf about full-stack and backend roles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box reveal">
+      <h2 class="mono">let's talk</h2>
+      <p>Open to backend, full-stack, and AI-adjacent roles in Saudi Arabia and the Gulf. The fastest way to reach me is email.</p>
+      <div class="contact-links">
+        <a class="btn btn-primary" href="mailto:your.email@example.com">Email me</a>
+        <a class="btn btn-ghost" href="https://linkedin.com/in/your-profile" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn btn-ghost" href="https://github.com/your-username" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  built by youssef · jeddah, sa · updated 2026
+</footer>
+
+<script>
+  const revealEls = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
